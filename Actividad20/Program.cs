@@ -49,24 +49,25 @@ namespace Actividad20
                     else Console.WriteLine("Error la edad debe ser mayor a 0");
                 }
             }
-            public Paciente(string nombre, int dpi, int telefono,int edad)
+            public Paciente(string nombre, long dpi, long telefono,int edad)
             {
                 this.Nombre = nombre;
                 this.Dpi = dpi;
                 this.Telefono = telefono;
                 this.Edad = edad;
             }
-            public void MostrarInformacion()
+            public void MostrarPaciente()
             {
-                Console.WriteLine($"Nombre: {nombre}-Dpi: {Dpi}-Telefono: {Telefono}-Edad: {Edad}");
+                Console.WriteLine($"Nombre: {nombre} - Dpi: {Dpi} - Telefono: {Telefono} - Edad: {Edad}");
             }
         }
         static void Main(string[] args)
         {
             bool esNombre;
+            string nombre;
             do {
                 Console.Write("Ingrese un nombre: ");
-                string nombre=Console.ReadLine();
+                nombre=Console.ReadLine();
                 if (nombre.Length < 3)
                 {
                     esNombre=false;
@@ -88,9 +89,12 @@ namespace Actividad20
                 }
                 else
                 {
-                    if(dpi.ToString().Length == 13) esDpi=true;
-                    Console.WriteLine("Error el número de DPI debe tener exactamente 13 digitos");
-                    esDpi= false;
+                    if (dpi.ToString().Length == 13) esDpi = true;
+                    else
+                    {
+                        Console.WriteLine("Error el número de DPI debe tener exactamente 13 digitos");
+                        esDpi = false;
+                    }
                 }
             } while (!esDpi);
             bool esTelefono;
@@ -106,9 +110,10 @@ namespace Actividad20
                 else
                 {
                     if (telefono.ToString().Length == 8) esTelefono = true;
-                    else { 
+                    else 
+                    { 
                         Console.WriteLine("Error el número de teléfono debe tener exactamente 8 digitos");
-                    esTelefono = false;
+                        esTelefono = false;
                     }
                 }
             } while (!esTelefono);
@@ -116,22 +121,24 @@ namespace Actividad20
             int edad;
             do
             {
-                Console.Write("Ingrese su número de teléfono: ");
+                Console.Write("Ingrese su edad: ");
                 esEdad = int.TryParse(Console.ReadLine(), out edad);
                 if (!esEdad)
                 {
-                    Console.WriteLine("Error solo se permiten números");
+                    Console.WriteLine("Error solo se permiten números mayores a 0");
                 }
                 else
                 {
-                    if (edad>0) esTelefono = true;
+                    if (edad>0) esEdad = true;
                     else
                     {
-                        Console.WriteLine("Error el número de teléfono debe tener exactamente 8 digitos");
-                        es = false;
+                        Console.WriteLine("Error la edad debe ser mayor a 0");
+                        esEdad = false;
                     }
                 }
-            } while (!esTelefono);
+            } while (!esEdad);
+            Paciente paciente = new Paciente(nombre,dpi,telefono,edad); 
+            paciente.MostrarPaciente();
         }
     }
 }
